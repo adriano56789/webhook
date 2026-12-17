@@ -1,0 +1,70 @@
+[
+  {
+    "id": "streaming-started",
+    "execute-command": "./scripts/webhook-actions.sh stream-start",
+    "command-working-directory": ".",
+    "response-message": "Streaming started",
+    "http-methods": ["POST"],
+    "trigger-rule-mismatch-http-response-code": 403,
+    "trigger-rule": {
+      "match": {
+        "type": "value",
+        "value": "stream.start",
+        "parameter": {
+          "source": "payload",
+          "name": "action"
+        }
+      }
+    },
+    "pass-arguments-to-command": [
+      { "source": "payload", "name": "userId" },
+      { "source": "payload", "name": "streamId" }
+    ]
+  },
+  {
+    "id": "purchase-made",
+    "execute-command": "./scripts/webhook-actions.sh purchase",
+    "command-working-directory": ".",
+    "response-message": "Purchase made",
+    "http-methods": ["POST"],
+    "trigger-rule-mismatch-http-response-code": 403,
+    "trigger-rule": {
+      "match": {
+        "type": "value",
+        "value": "purchase.completed",
+        "parameter": {
+          "source": "payload",
+          "name": "action"
+        }
+      }
+    },
+    "pass-arguments-to-command": [
+      { "source": "payload", "name": "userId" },
+      { "source": "payload", "name": "amount" },
+      { "source": "payload", "name": "currency" }
+    ]
+  },
+  {
+    "id": "withdrawal-made",
+    "execute-command": "./scripts/webhook-actions.sh withdrawal",
+    "command-working-directory": ".",
+    "response-message": "Withdrawal made",
+    "http-methods": ["POST"],
+    "trigger-rule-mismatch-http-response-code": 403,
+    "trigger-rule": {
+      "match": {
+        "type": "value",
+        "value": "withdrawal.requested",
+        "parameter": {
+          "source": "payload",
+          "name": "action"
+        }
+      }
+    },
+    "pass-arguments-to-command": [
+      { "source": "payload", "name": "userId" },
+      { "source": "payload", "name": "amount" },
+      { "source": "payload", "name": "currency" }
+    ]
+  }
+]
